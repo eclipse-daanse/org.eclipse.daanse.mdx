@@ -88,20 +88,29 @@ public class PerformanceTest {
                         """;
 
     @Benchmark
-    public void cccTestMethod() throws MdxParserException {
-        MdxStatement mdxStatement = new org.eclipse.daanse.mdx.parser.ccc.MdxParserWrapper(MDX, reservedWords)
+    public MdxStatement cccTestMethod() throws MdxParserException {
+        // returned, so JMH consumes the tree and the parse cannot be optimized away
+        return new org.eclipse.daanse.mdx.parser.ccc.MdxParserWrapper(MDX, reservedWords)
                 .parseMdxStatement();
     }
 
     @Benchmark
-    public void cccxTestMethod() throws MdxParserException {
-        MdxStatement mdxStatement = new org.eclipse.daanse.mdx.parser.cccx.MdxParserWrapper(MDX, reservedWords)
+    public MdxStatement cccxTestMethod() throws MdxParserException {
+        // returned, so JMH consumes the tree and the parse cannot be optimized away
+        return new org.eclipse.daanse.mdx.parser.cccx.MdxParserWrapper(MDX, reservedWords)
+                .parseMdxStatement();
+    }
+
+    @Benchmark
+    public MdxStatement nativeTestMethod() throws MdxParserException {
+        // returned, so JMH consumes the tree and the parse cannot be optimized away
+        return new org.eclipse.daanse.mdx.parser.nativeparser.NativeMdxParser(MDX, reservedWords)
                 .parseMdxStatement();
     }
 
     public static void main(String... args) throws Exception {
-        Options opts = new OptionsBuilder().include(".*").warmupIterations(10).measurementIterations(10).forks(1)
-                .build();
+        Options opts = new OptionsBuilder().include(PerformanceTest.class.getSimpleName()).warmupIterations(10)
+                .measurementIterations(10).forks(1).build();
 
         new Runner(opts).run();
     }

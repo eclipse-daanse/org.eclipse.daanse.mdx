@@ -63,6 +63,7 @@
     <module>unparser.simple</module>
     <module>combinedtest</module>
     <module>performancetest</module>
+    <module>parser.nativeparser</module>
   </modules>
 
   <dependencies>
