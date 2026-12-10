@@ -156,6 +156,14 @@ public class MdxParserWrapper implements org.eclipse.daanse.mdx.parser.api.MdxPa
         return parse("MDX expression", delegate::parseExpression);
     }
 
+    /**
+     * The formula of a member or a set in single quotes: one whole expression, input after it is an error, not
+     * dropped.
+     */
+    MdxExpression parseFormula() throws MdxParserException {
+        return parse("MDX formula", delegate::parseExpressionEof);
+    }
+
     @Override
     public SelectCubeClause parseSelectCubeClause() throws MdxParserException {
         return parse("Select Cube Clause", delegate::parseSelectCubeClause);

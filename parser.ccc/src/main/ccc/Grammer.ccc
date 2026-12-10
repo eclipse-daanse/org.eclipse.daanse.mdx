@@ -993,7 +993,7 @@ MdxExpression parseSetMemberExpression :
         return new StringLiteralR("");
     }
     try {
-        return new MdxParserWrapper(MdxParserUtil.stripQuotes(getToken(0).getImage(), "'", "'", "''"), this.propertyWords, this.maxNesting).parseExpression();
+        return new MdxParserWrapper(MdxParserUtil.stripQuotes(getToken(0).getImage(), "'", "'", "''"), this.propertyWords, this.maxNesting).parseFormula();
     } catch (Exception e) {
         // keep the outer token so the exception carries a source position
         throw new ParseException("parseSetMemberExpression error " + e.getMessage(),

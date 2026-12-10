@@ -667,8 +667,9 @@ final class Parser extends Lexer {
 
     /**
      * The formula of a member or set. A single-quoted string is the whole formula only when a clause boundary
-     * follows it; it is then parsed as an expression of its own, and anything after that expression is ignored, as
-     * the ccc parser does. Otherwise the string merely begins an expression, e.g. 'a' || 'b'.
+     * follows it; it is then parsed as an expression of its own, up to the end of the string: input after the
+     * expression is an error, not dropped, as in the ccc and cccx parsers. Otherwise the string merely begins an
+     * expression, e.g. 'a' || 'b'.
      */
     private MdxExpression setMemberExpression(int d) {
         if (kind == SINGLE_QUOTED_STRING && isClauseBoundary(peek2())) {
@@ -679,7 +680,10 @@ final class Parser extends Lexer {
             String formula = unquote(prevStart + 1, prevEnd - 1, '\'');
             String failure;
             try {
-                return new Parser(formula, propertyWords, maxNesting).expression(0);
+                Parser inner = new Parser(formula, propertyWords, maxNesting);
+                MdxExpression expression = inner.expression(0);
+                inner.expect(EOF);
+                return expression;
             } catch (SyntaxError e) {
                 failure = e.getMessage();
             } catch (RuntimeException e) {
