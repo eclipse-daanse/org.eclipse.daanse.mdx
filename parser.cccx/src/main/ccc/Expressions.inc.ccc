@@ -209,6 +209,7 @@ INJECT RelationalExpression :
 	import org.eclipse.daanse.mdx.model.api.expression.operation.InfixOperationAtom;
 	import org.eclipse.daanse.mdx.model.api.expression.operation.OperationAtom;
 	import org.eclipse.daanse.mdx.model.api.expression.operation.PostfixOperationAtom;
+	import org.eclipse.daanse.mdx.model.api.expression.operation.PrefixOperationAtom;
    extends BinaryExpression
 {
 	public String name() {
@@ -227,8 +228,19 @@ INJECT RelationalExpression :
 		return super.name();
 	}
 
+	/**
+	 * Whether this is "x NOT MATCHES y" or "x NOT IN y": the call is then NOT applied to MATCHES(x, y) or IN(x, y),
+	 * the tree the ccc parser builds, as no function is named "NOT MATCHES" or "NOT IN".
+	 */
+	private boolean negated() {
+		return get(1).getType() == NOT;
+	}
+
 	@Override
 	public OperationAtom operationAtom() {
+		if (negated()) {
+			return new PrefixOperationAtom("NOT");
+		}
 
 		Node is = firstChildOfType(IS);
 		if (is != null) {
@@ -241,6 +253,21 @@ INJECT RelationalExpression :
 	}
 
 	public List<org.eclipse.daanse.mdx.model.api.expression.MdxExpression> expressions() {
+		if (negated()) {
+			InfixOperationAtom positive = new InfixOperationAtom(get(2).getImage().toUpperCase());
+			List<org.eclipse.daanse.mdx.model.api.expression.MdxExpression> operands = super.expressions();
+			return List.of(new org.eclipse.daanse.mdx.model.api.expression.CallExpression() {
+				@Override
+				public OperationAtom operationAtom() {
+					return positive;
+				}
+
+				@Override
+				public List<org.eclipse.daanse.mdx.model.api.expression.MdxExpression> expressions() {
+					return operands;
+				}
+			});
+		}
 		if (operationAtom() instanceof PostfixOperationAtom) {
 			return List.of((org.eclipse.daanse.mdx.model.api.expression.MdxExpression) getFirstChild());
 		}
@@ -323,7 +350,8 @@ INJECT UnaryExpression :
 
 UnaryExpression#(>1) :
     (
-      <PLUS>
+      // a leading + changes nothing: the operand stands alone, as in the ccc parser, there is no prefix function +
+      <PLUS> { popNode(); }
       |
       <MINUS>
       |
@@ -525,6 +553,23 @@ INJECT CastExpression :
 	@Override
 	public OperationAtom operationAtom() {
 		return new CastOperationAtom();
+	}
+
+	/**
+	 * The operand and the name of the type, as a symbol: the type is no object of the cube to look up, as in the ccc
+	 * parser.
+	 */
+	public java.util.List<org.eclipse.daanse.mdx.model.api.expression.MdxExpression> expressions() {
+		org.eclipse.daanse.mdx.model.api.expression.MdxExpression operand =
+				(org.eclipse.daanse.mdx.model.api.expression.MdxExpression) get(2);
+		// CAST ( operand AS type ): the operand may be a name itself
+		String type = ((NameObjectIdentifier) get(4)).name();
+		return java.util.List.of(operand, new org.eclipse.daanse.mdx.model.api.expression.SymbolLiteral() {
+			@Override
+			public String value() {
+				return type;
+			}
+		});
 	}
 }
 
