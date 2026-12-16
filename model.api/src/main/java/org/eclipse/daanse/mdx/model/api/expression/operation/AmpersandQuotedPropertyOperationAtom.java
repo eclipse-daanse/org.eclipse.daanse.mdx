@@ -13,8 +13,6 @@
 */
 package org.eclipse.daanse.mdx.model.api.expression.operation;
 
-import java.util.Objects;
-
 /**
  * Defines a Ampersand-Quoted-Property-Operation.
  *

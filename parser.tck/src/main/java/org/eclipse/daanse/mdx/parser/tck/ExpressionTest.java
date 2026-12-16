@@ -542,11 +542,11 @@ class ExpressionTest {
             assertThat(keyObjectIdentifier.nameObjectIdentifiers().get(0)).isInstanceOf(NameObjectIdentifier.class);
             assertThat(keyObjectIdentifier.nameObjectIdentifiers().get(1)).isInstanceOf(NameObjectIdentifier.class);
             assertThat(keyObjectIdentifier.nameObjectIdentifiers().get(2)).isInstanceOf(NameObjectIdentifier.class);
-            NameObjectIdentifier nameObjectIdentifier0 = (NameObjectIdentifier) keyObjectIdentifier
+            NameObjectIdentifier nameObjectIdentifier0 = keyObjectIdentifier
                     .nameObjectIdentifiers().get(0);
-            NameObjectIdentifier nameObjectIdentifier1 = (NameObjectIdentifier) keyObjectIdentifier
+            NameObjectIdentifier nameObjectIdentifier1 = keyObjectIdentifier
                     .nameObjectIdentifiers().get(1);
-            NameObjectIdentifier nameObjectIdentifier2 = (NameObjectIdentifier) keyObjectIdentifier
+            NameObjectIdentifier nameObjectIdentifier2 = keyObjectIdentifier
                     .nameObjectIdentifiers().get(2);
             assertThat(nameObjectIdentifier0.name()).isEqualTo("foo");
             assertThat(nameObjectIdentifier1.name()).isEqualTo("1");

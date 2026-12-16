@@ -21,10 +21,12 @@ import static org.eclipse.daanse.mdx.parser.tck.MdxTestUtils.checkNameObjectIden
 import java.util.List;
 
 import org.eclipse.daanse.mdx.model.api.CreateMemberStatement;
+import org.eclipse.daanse.mdx.model.api.CubeReference;
 import org.eclipse.daanse.mdx.model.api.MdxStatement;
 import org.eclipse.daanse.mdx.model.api.expression.CallExpression;
 import org.eclipse.daanse.mdx.model.api.expression.NameObjectIdentifier;
 import org.eclipse.daanse.mdx.model.api.expression.NumericLiteral;
+import org.eclipse.daanse.mdx.model.api.expression.ObjectIdentifier;
 import org.eclipse.daanse.mdx.model.api.expression.ObjectIdentifier.Quoting;
 import org.eclipse.daanse.mdx.model.api.expression.StringLiteral;
 import org.eclipse.daanse.mdx.model.api.expression.operation.InfixOperationAtom;
@@ -57,7 +59,7 @@ class CreateMemberStatementTest {
         assertThat(statement.calculated()).isFalse();
         checkCube(statement.cube(), "Adventure Works");
 
-        List<? extends org.eclipse.daanse.mdx.model.api.expression.ObjectIdentifier> name = statement.body()
+        List<? extends ObjectIdentifier> name = statement.body()
                 .compoundId().objectIdentifiers();
         assertThat(name).hasSize(2);
         checkNameObjectIdentifiers(name, 0, "Measures", Quoting.QUOTED);
@@ -128,6 +130,6 @@ class CreateMemberStatementTest {
         CreateMemberStatement statement = mdxParserProvider
                 .newParser("CREATE MEMBER CURRENTCUBE.[Measures].[x] AS 1", propertyWords)
                 .parseCreateMemberStatement();
-        assertThat(statement.cube()).isInstanceOf(org.eclipse.daanse.mdx.model.api.CubeReference.Current.class);
+        assertThat(statement.cube()).isInstanceOf(CubeReference.Current.class);
     }
 }
