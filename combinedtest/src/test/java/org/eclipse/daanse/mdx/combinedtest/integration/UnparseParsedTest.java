@@ -20,9 +20,8 @@ import java.util.Set;
 import org.eclipse.daanse.mdx.model.api.MdxStatement;
 import org.eclipse.daanse.mdx.parser.api.MdxParserException;
 import org.eclipse.daanse.mdx.parser.api.MdxParserProvider;
-import org.eclipse.daanse.mdx.parser.ccc.CCCMdxParserProvider;
-import org.eclipse.daanse.mdx.parser.cccx.CCCXMdxParserProvider;
 import org.eclipse.daanse.mdx.unparser.api.UnParser;
+import org.junit.jupiter.api.Test;
 import org.osgi.service.component.annotations.RequireServiceComponentRuntime;
 import org.osgi.test.common.annotation.InjectService;
 import org.osgi.test.common.service.ServiceAware;
@@ -87,7 +86,7 @@ public class UnparseParsedTest {
             CELL PROPERTIES BACK_COLOR, FORE_COLOR, FONT_SIZE, FORMAT_STRING, VALUE, FORMATTED_VALUE
                         """;
 
-    @org.junit.jupiter.api.Test
+    @Test
     void testFullStatementCccx(
             @InjectService(filter = "(component.name=org.eclipse.daanse.mdx.parser.cccx.CCCXMdxParserProvider)") MdxParserProvider mdxParserProvider,
             @InjectService UnParser unParser) throws MdxParserException {
@@ -98,7 +97,7 @@ public class UnparseParsedTest {
 
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void testFullStatementCcc(
             @InjectService(filter = "(component.name=org.eclipse.daanse.mdx.parser.ccc.CCCMdxParserProvider)") MdxParserProvider mdxParserProvider,
             @InjectService UnParser unParser) throws MdxParserException {
@@ -109,7 +108,7 @@ public class UnparseParsedTest {
 
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void test(
             @InjectService(filter = "(component.name=org.eclipse.daanse.mdx.parser.cccx.CCCXMdxParserProvider)") MdxParserProvider cccxMdxParserProvider,
             @InjectService(filter = "(component.name=org.eclipse.daanse.mdx.parser.ccc.CCCMdxParserProvider)") MdxParserProvider cccMdxParserProvider)
@@ -123,7 +122,7 @@ public class UnparseParsedTest {
 
     }
 
-    @org.junit.jupiter.api.Test
+    @Test
     void testFullStatement(@InjectService() ServiceAware<MdxParserProvider> mdxParserProvider) {
 
         mdxParserProvider.getServiceReferences().forEach(sr ->

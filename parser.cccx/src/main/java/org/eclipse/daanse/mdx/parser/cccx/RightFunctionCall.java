@@ -15,6 +15,7 @@ package org.eclipse.daanse.mdx.parser.cccx;
 
 import java.util.List;
 
+import org.eclipse.daanse.mdx.model.api.expression.CallExpression;
 import org.eclipse.daanse.mdx.model.api.expression.MdxExpression;
 import org.eclipse.daanse.mdx.model.api.expression.operation.OperationAtom;
 import org.eclipse.daanse.mdx.parser.cccx.tree.BaseNode;
@@ -23,7 +24,7 @@ import org.eclipse.daanse.mdx.parser.cccx.tree.NameObjectIdentifier;
 import org.eclipse.daanse.mdx.parser.cccx.tree.PrimaryExpression;
 
 public class RightFunctionCall extends BaseNode
-        implements PrimaryExpression, org.eclipse.daanse.mdx.model.api.expression.CallExpression {
+        implements PrimaryExpression, CallExpression {
     private final OperationAtom operationAtom;
     private final List<MdxExpression> expressions;
 

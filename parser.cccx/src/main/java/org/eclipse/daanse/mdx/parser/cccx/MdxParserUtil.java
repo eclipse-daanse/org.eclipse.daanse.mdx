@@ -16,7 +16,7 @@ package org.eclipse.daanse.mdx.parser.cccx;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
-
+import org.eclipse.daanse.mdx.parser.cccx.tree.StringLiteral;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -127,14 +127,14 @@ public class MdxParserUtil {
      */
     public static Node getExpression(Expression expression, Set<String> propertyWords, int maxNesting) {
         logger.debug("Processing expression: {}", expression.getClass().getSimpleName());
-        if (expression instanceof org.eclipse.daanse.mdx.parser.cccx.tree.StringLiteral stringLiteral
+        if (expression instanceof StringLiteral stringLiteral
                 && stringLiteral.getImage().startsWith("'") && !stringLiteral.value().isEmpty()) {
             try {
                 MdxParser parser = new MdxParser(stringLiteral.value());
                 parser.setPropertyWords(propertyWords);
                 parser.setMaxNesting(maxNesting);
                 parser.Expression();
-                if (parser.getToken(1).getType() != org.eclipse.daanse.mdx.parser.cccx.Token.TokenType.EOF) {
+                if (parser.getToken(1).getType() != Token.TokenType.EOF) {
                     throw new ParseException("unexpected input after the expression", parser.getToken(1), null);
                 }
                 // a single identifier is a token and no Expression

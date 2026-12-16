@@ -61,7 +61,7 @@ class SelectCubeClauseTest {
             SelectCubeClause selectCubeClause = mdxParserProvider.newParser("[subcube]", propertyWords)
                     .parseSelectCubeClause();
             assertThat(selectCubeClause).isNotNull().isInstanceOf(SelectCubeClauseName.class);
-            checkSelectCubeClauseName((SelectCubeClauseName) selectCubeClause, "subcube",
+            checkSelectCubeClauseName(selectCubeClause, "subcube",
                     ObjectIdentifier.Quoting.QUOTED);
         }
 
@@ -162,7 +162,7 @@ class SelectCubeClauseTest {
 
         assertThat(selectCubeClauseSubStatementInner.selectCubeClause()).isNotNull()
                 .isInstanceOf(SelectCubeClauseName.class);
-        checkSelectCubeClauseName((SelectCubeClauseName) selectCubeClauseSubStatementInner.selectCubeClause(),
+        checkSelectCubeClauseName(selectCubeClauseSubStatementInner.selectCubeClause(),
                 "cube", ObjectIdentifier.Quoting.QUOTED);
     }
 }

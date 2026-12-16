@@ -27,6 +27,7 @@ import org.eclipse.daanse.mdx.model.api.expression.CallExpression;
 import org.eclipse.daanse.mdx.model.api.expression.MdxExpression;
 import org.eclipse.daanse.mdx.model.api.expression.StringLiteral;
 import org.eclipse.daanse.mdx.model.api.select.CreateMemberBodyClause;
+import org.eclipse.daanse.mdx.model.api.select.CreateSetBodyClause;
 import org.eclipse.daanse.mdx.parser.api.MdxParserException;
 import org.eclipse.daanse.mdx.parser.api.MdxParserProvider;
 import org.eclipse.daanse.mdx.parser.ccc.CCCMdxParserProvider;
@@ -190,7 +191,7 @@ class RoundTripTest {
         String text = new SimpleUnparser().unparseMdxStatement(first).toString();
         SelectStatement second = (SelectStatement) provider.newParser(text, PROPERTY_WORDS).parseMdxStatement();
 
-        CallExpression call = (CallExpression) ((org.eclipse.daanse.mdx.model.api.select.CreateSetBodyClause) second
+        CallExpression call = (CallExpression) ((CreateSetBodyClause) second
                 .selectWithClauses().get(0)).expression();
         assertThat(call.expressions()).hasSize(1);
         assertThat(call.expressions().get(0)).isInstanceOf(StringLiteral.class);

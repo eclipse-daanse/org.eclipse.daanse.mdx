@@ -466,7 +466,7 @@ class SelectStatementTest {
         assertThat(selectStatement.selectSlicerAxisClause()).isNotNull().isNotEmpty();
         assertThat(selectStatement.selectSlicerAxisClause().get()).isNotNull()
                 .isInstanceOf(SelectSlicerAxisClause.class);
-        SelectSlicerAxisClause selectSlicerAxisClause = (SelectSlicerAxisClause) selectStatement
+        SelectSlicerAxisClause selectSlicerAxisClause = selectStatement
                 .selectSlicerAxisClause().get();
         assertThat(selectSlicerAxisClause.expression()).isNotNull().isInstanceOf(CallExpression.class);
         CallExpression callExpression = (CallExpression) selectSlicerAxisClause.expression();

@@ -22,6 +22,8 @@ import java.util.Set;
 
 import org.eclipse.daanse.mdx.model.api.MdxStatement;
 import org.eclipse.daanse.mdx.parser.api.MdxParserException;
+import org.eclipse.daanse.mdx.parser.ccc.MdxParserWrapper;
+import org.eclipse.daanse.mdx.parser.nativeparser.NativeMdxParser;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.options.Options;
@@ -90,7 +92,7 @@ public class PerformanceTest {
     @Benchmark
     public MdxStatement cccTestMethod() throws MdxParserException {
         // returned, so JMH consumes the tree and the parse cannot be optimized away
-        return new org.eclipse.daanse.mdx.parser.ccc.MdxParserWrapper(MDX, reservedWords)
+        return new MdxParserWrapper(MDX, reservedWords)
                 .parseMdxStatement();
     }
 
@@ -104,7 +106,7 @@ public class PerformanceTest {
     @Benchmark
     public MdxStatement nativeTestMethod() throws MdxParserException {
         // returned, so JMH consumes the tree and the parse cannot be optimized away
-        return new org.eclipse.daanse.mdx.parser.nativeparser.NativeMdxParser(MDX, reservedWords)
+        return new NativeMdxParser(MDX, reservedWords)
                 .parseMdxStatement();
     }
 
